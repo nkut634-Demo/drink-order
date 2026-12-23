@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>青禾茶飲｜線上訂餐系統</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <rect width="40" height="40" rx="10" fill="#FDD835" />
+            <path d="M12 14H28L25.5 32H14.5L12 14Z" fill="#FFFFFF" stroke="#1B5E20" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M10 14H30" stroke="#1B5E20" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M21 8L19 14" stroke="#1B5E20" stroke-width="2.4" stroke-linecap="round" />
+            <circle cx="17.5" cy="26.5" r="1.7" fill="#2E7D32" />
+            <circle cx="22.5" cy="26.5" r="1.7" fill="#2E7D32" />
+            <circle cx="20" cy="23.5" r="1.7" fill="#2E7D32" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="brand-title">青禾茶飲訂餐系統</h1>
+          <p class="brand-subtitle">Google 試算表同步團購 · 菜單版本 <span id="menu-version">2025-4-30-S-1</span></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-sound-toggle" class="btn btn-outline-light" title="切換音效">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span id="sound-label">音效開</span>
+        </button>
+
+        <button type="button" id="btn-open-orders" class="btn btn-yellow">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <line x1="9" y1="12" x2="15" y2="12"></line>
+            <line x1="9" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>今日訂單</span>
+        </button>
+
+        <button type="button" id="btn-open-settings" class="btn btn-outline-light">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>試算表連線</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 連線狀態提示條 -->
+  <div class="status-strip">
+    <div class="container status-strip-inner">
+      <div class="connection-badge" id="connection-status-badge">
+        <span class="status-dot"></span>
+        <span id="connection-status-text">檢查後端連線中...</span>
+      </div>
+      <div class="legend-pills">
+        <span class="legend-item">
+          <span class="dot-tag dot-cold"></span>冷飲限定
+        </span>
+        <span class="legend-item">
+          <span class="dot-tag dot-caffeine-free"></span>無咖啡因
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主要內容區 -->
+  <main class="container main-layout">
+    <!-- 左側：分類篩選與菜單列表 -->
+    <section class="menu-section" aria-label="飲料菜單">
+      <div class="filter-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="搜尋飲料名稱（例如：拿鐵、烏龍、芒果）..." />
+          </div>
+
+          <div class="quick-filters">
+            <button type="button" id="filter-caffeine-free" class="chip-toggle">
+              <span class="dot-tag dot-caffeine-free"></span>只看無咖啡因
+            </button>
+            <button type="button" id="filter-cold-only" class="chip-toggle">
+              <span class="dot-tag dot-cold"></span>只看冷飲限定
+            </button>
+          </div>
+        </div>
+
+        <nav id="category-tabs" class="category-tabs" aria-label="飲品分類"></nav>
+      </div>
+
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <!-- 右側：購物車與結帳區 -->
+    <aside class="cart-section" aria-label="訂購購物車">
+      <div class="cart-card">
+        <div class="cart-header">
+          <div class="cart-title-row">
+            <h2>我的點餐單</h2>
+            <span id="cart-count-badge" class="count-badge">0 杯</span>
+          </div>
+          <button type="button" id="btn-clear-cart" class="btn-text-danger hidden">清空</button>
+        </div>
+
+        <div id="cart-items-list" class="cart-items-list">
+          <div class="empty-cart">
+            <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+              <rect x="18" y="14" width="28" height="38" rx="4" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2.5" />
+              <path d="M14 14H50" stroke="#2E7D32" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M35 6L32 14" stroke="#FBC02D" stroke-width="3" stroke-linecap="round" />
+              <circle cx="27" cy="44" r="2.2" fill="#2E7D32" />
+              <circle cx="33" cy="44" r="2.2" fill="#2E7D32" />
+              <circle cx="30" cy="39" r="2.2" fill="#2E7D32" />
+            </svg>
+            <p>尚未加入任何飲品</p>
+            <span>點擊左側飲料卡片開始客製點餐</span>
+          </div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+          <div class="form-group">
+            <label for="customer-name">訂購人姓名 <span class="required">*</span></label>
+            <input type="text" id="customer-name" required placeholder="請輸入您的名字或暱稱" maxlength="30" />
+          </div>
+          <div class="form-group">
+            <label for="customer-note">部門 / 備註</label>
+            <input type="text" id="customer-note" placeholder="例：研發部 / 少吸管" maxlength="50" />
+          </div>
+
+          <div class="cart-summary">
+            <div class="summary-row">
+              <span>總杯數</span>
+              <strong id="summary-cups">0 杯</strong>
+            </div>
+            <div class="summary-row total-row">
+              <span>應付總金額</span>
+              <strong id="summary-total" class="total-price">NT$ 0</strong>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-order" class="btn btn-primary btn-block" disabled>
+            送出訂單至 Google 試算表
+          </button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 飲品客製化彈窗 -->
+  <div id="drink-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-drink-name">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span id="modal-drink-category" class="category-pill">分類</span>
+          <h3 id="modal-drink-name">飲品名稱</h3>
+        </div>
+        <button type="button" id="btn-close-modal" class="btn-icon-close" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body-grid">
+        <!-- HTML5 Canvas 即時飲品示意圖 -->
+        <div class="cup-preview-box">
+          <canvas id="cup-preview-canvas" width="220" height="260"></canvas>
+          <p class="preview-caption" id="cup-preview-caption">即時飲品預覽</p>
+        </div>
+
+        <!-- 客製選項 -->
+        <div class="modal-options">
+          <div class="option-block">
+            <span class="option-label">容量規格</span>
+            <div id="modal-size-options" class="option-pills"></div>
+          </div>
+
+          <div class="option-block">
+            <span class="option-label">甜度選擇</span>
+            <div id="modal-sweetness-options" class="option-pills"></div>
+          </div>
+
+          <div class="option-block">
+            <span class="option-label">冰量選擇 <small id="cold-only-hint" class="hint-tag hidden">僅供冷飲</small></span>
+            <div id="modal-ice-options" class="option-pills"></div>
+          </div>
+
+          <div class="option-block">
+            <span class="option-label">加料配料 <small class="hint-muted">（可複選）</small></span>
+            <div id="modal-topping-options" class="option-pills"></div>
+          </div>
+
+          <div class="option-block quantity-row">
+            <span class="option-label">數量</span>
+            <div class="qty-stepper">
+              <button type="button" id="btn-qty-minus" class="qty-btn" aria-label="減少數量">－</button>
+              <span id="modal-qty-value" class="qty-val">1</span>
+              <button type="button" id="btn-qty-plus" class="qty-btn" aria-label="增加數量">＋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-price-info">
+          <span>小計</span>
+          <strong id="modal-subtotal">NT$ 0</strong>
+        </div>
+        <button type="button" id="btn-add-to-cart" class="btn btn-yellow btn-lg">
+          加入點餐單
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apps Script 連線設定彈窗 -->
+  <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-panel modal-sm">
+      <div class="modal-header">
+        <h3 id="settings-title">Google 試算表 Apps Script 連線設定</h3>
+        <button type="button" id="btn-close-settings" class="btn-icon-close" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body-stack">
+        <p class="helper-text">
+          請將 <code>web/gas/Code.gs</code> 部署為 Google Apps Script 網路應用程式，並將取得的 <code>/exec</code> 網址貼在下方。若未設定，系統將使用瀏覽器本機暫存模式供預覽測試。
+        </p>
+        <div class="form-group">
+          <label for="gas-url-input">Apps Script Web App URL</label>
+          <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="settings-actions">
+          <button type="button" id="btn-test-gas" class="btn btn-outline-green">測試連線</button>
+          <button type="button" id="btn-save-gas" class="btn btn-primary">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 今日訂單彈窗 -->
+  <div id="orders-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="orders-title">
+    <div class="modal-panel modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="orders-title">今日團購訂單紀錄</h3>
+          <p class="helper-text" id="orders-summary-text">載入中...</p>
+        </div>
+        <button type="button" id="btn-close-orders" class="btn-icon-close" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="orders-table-wrap" id="orders-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- 訂單成功提示彈窗（含 Canvas 慶祝動畫） -->
+  <div id="success-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel modal-sm text-center">
+      <canvas id="success-canvas" width="240" height="150"></canvas>
+      <h3 class="success-title">訂單已送出！</h3>
+      <p id="success-detail" class="helper-text"></p>
+      <button type="button" id="btn-close-success" class="btn btn-primary btn-block">繼續點餐</button>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 模組化腳本 -->
+  <script src="js/menuData.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvasRenderer.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
